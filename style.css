@@ -1,0 +1,184 @@
+/* ==============================
+   Global Styles
+============================== */
+
+:root {
+  --bg-color: #548687;
+  --primary-color: #b0413e;
+  --cell-color: #ffffc7;
+  --text-color: #191913;
+  --white: #ffffff;
+  --winner-color: #f59e0b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 20px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+/* ==============================
+   Main Container
+============================== */
+
+.main-container {
+  min-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  margin-top: 15px;
+  font-size: clamp(28px, 4vmin, 42px);
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+/* ==============================
+   Game Board
+============================== */
+
+.container {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game {
+  width: min(60vmin, 450px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.board {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.box {
+  width: 100%;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--cell-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  color: var(--primary-color);
+  font-size: clamp(35px, 8vmin, 65px);
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.box:hover:not(:disabled) {
+  transform: scale(1.04);
+}
+
+.box:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.box:focus-visible,
+.new-game:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+
+/* ==============================
+   Winner Message
+============================== */
+
+.winner-msg {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  background-color: var(--winner-color);
+  color: var(--white);
+  font-size: clamp(18px, 4vmin, 28px);
+  font-weight: bold;
+  display: none;
+}
+
+.winner-msg.show {
+  display: block;
+}
+
+/* ==============================
+   Game Status
+============================== */
+
+.game-status {
+  margin: 10px 0 20px;
+  color: var(--white);
+  font-size: clamp(16px, 3vmin, 22px);
+  font-weight: 600;
+}
+
+/* ==============================
+   New Game Button
+============================== */
+
+.new-game {
+  margin-bottom: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--text-color);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.new-game:hover {
+  background-color: var(--primary-color);
+}
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+
+  .game {
+    width: min(85vw, 350px);
+  }
+
+  .board {
+    gap: 9px;
+  }
+
+  .box {
+    border-radius: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Play Tic Tac Toe against a friend. Take turns, make your moves, and see who wins!"
+    />
+    <title>Tic Tac Toe Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="main-container">
+      <h1 class="title">Tic Tac Toe</h1>
+
+      <div class="container">
+        <section class="game" aria-label="Tic Tac Toe game board">
+          <p class="winner-msg" role="status" aria-live="polite">Congratulations! You won.</p>
+
+          <div class="board">
+            <button class="box" type="button" aria-label="Cell 1"></button>
+            <button class="box" type="button" aria-label="Cell 2"></button>
+            <button class="box" type="button" aria-label="Cell 3"></button>
+            <button class="box" type="button" aria-label="Cell 4"></button>
+            <button class="box" type="button" aria-label="Cell 5"></button>
+            <button class="box" type="button" aria-label="Cell 6"></button>
+            <button class="box" type="button" aria-label="Cell 7"></button>
+            <button class="box" type="button" aria-label="Cell 8"></button>
+            <button class="box" type="button" aria-label="Cell 9"></button>
+          </div>
+        </section>
+      </div>
+
+      <p class="game-status" id="game-status" role="status" aria-live="polite">Player X's turn</p>
+
+      <button class="new-game" type="button">New Game</button>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
